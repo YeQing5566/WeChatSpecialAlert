@@ -92,4 +92,4 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## 重要安全说明
 
-通知读取权限通常可以读取各 App 的通知内容，但本应用代码只处理 `com.tencent.mm`，不联网且不持久化消息正文。权限仍然较敏感，建议只安装自己构建、确认签名的 APK。
+通知读取权限通常可以读取各 App 的通知内容，但本应用代码只处理微信 `com.tencent.mm` 和大陆版抖音 `com.ss.android.ugc.aweme` 的通知，不联网且不持久化消息正文。权限仍然较敏感，建议只安装自己构建、确认签名的 APK。

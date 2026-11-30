@@ -64,7 +64,7 @@ public final class MainActivity extends Activity {
         root.requestApplyInsets();
 
         label(root, "微信特别提醒", 25, true);
-        caption(root, "只监听微信，不取消、不替换、不重发微信通知。普通好友仍由微信原生铃声提醒；命中特别关心时额外响一声。");
+        caption(root, "监听微信和大陆版抖音。原应用照常处理通知，命中特别关心时额外响一声。");
 
         section(root, "基础开关");
         enabled = toggle(root, "启用特别关心提醒", p.getBoolean(Prefs.ENABLED, true));

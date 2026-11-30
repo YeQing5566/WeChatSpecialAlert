@@ -11,6 +11,7 @@ import java.util.Map;
 /** Read-only observer; it never cancels, reposts or modifies a WeChat notification. */
 public final class WeChatNotificationListener extends NotificationListenerService {
     private static final String WECHAT = "com.tencent.mm";
+    private static final String DOUYIN = "com.ss.android.ugc.aweme";
     private final LinkedHashMap<String, Seen> seen = new LinkedHashMap<>();
     private final LinkedHashMap<String, Long> recentFingerprints = new LinkedHashMap<>();
     private SoundEngine sound;
@@ -34,7 +35,7 @@ public final class WeChatNotificationListener extends NotificationListenerServic
             StatusBarNotification[] active = getActiveNotifications();
             if (active != null) {
                 for (StatusBarNotification s : active) {
-                    if (!WECHAT.equals(s.getPackageName())) continue;
+                    if (!isSupportedPackage(s.getPackageName())) continue;
                     NotificationSnapshot ns = NotificationSnapshot.from(s);
                     seen.put(s.getKey(), new Seen(ns.fingerprint, SystemClock.elapsedRealtime()));
                 }
@@ -51,7 +52,7 @@ public final class WeChatNotificationListener extends NotificationListenerServic
     }
 
     @Override public void onNotificationPosted(StatusBarNotification sbn) {
-        if (!WECHAT.equals(sbn.getPackageName())) return;
+        if (!isSupportedPackage(sbn.getPackageName())) return;
         Notification n = sbn.getNotification();
         if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;
         if ((n.flags & Notification.FLAG_ONGOING_EVENT) != 0) return;
@@ -86,7 +87,11 @@ public final class WeChatNotificationListener extends NotificationListenerServic
     }
 
     @Override public void onNotificationRemoved(StatusBarNotification sbn) {
-        if (WECHAT.equals(sbn.getPackageName())) seen.remove(sbn.getKey());
+        if (isSupportedPackage(sbn.getPackageName())) seen.remove(sbn.getKey());
+    }
+
+    private static boolean isSupportedPackage(String packageName) {
+        return WECHAT.equals(packageName) || DOUYIN.equals(packageName);
     }
 
     private void cleanup(long now) {
